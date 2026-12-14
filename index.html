@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en" class="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover, interactive-widget=resizes-content" />
+    <title>Tagoloan Water District Meter Reader</title>
+    <meta name="description" content="Official mobile and field meter reading application for Tagoloan Water District with offline-first persistence, OCR meter recognition, tiered billing calculation, GPS verification, and server sync." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700;800&family=Outfit:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    
+    <!-- Mobile & Android WebAPK Configuration -->
+    <link rel="manifest" href="/manifest.json" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=5" />
+    <link rel="icon" type="image/png" sizes="192x192" href="/pwa-192x192.png?v=5" />
+    <link rel="icon" type="image/png" sizes="512x512" href="/pwa-512x512.png?v=5" />
+    <link rel="icon" type="image/svg+xml" href="/icon.svg" />
+    <meta name="theme-color" content="#0f172a" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="WDT Reader" />
+    <meta name="application-name" content="WDT Reader" />
+    <meta name="format-detection" content="telephone=no" />
+
+    <!-- Open Graph for sharing -->
+    <meta property="og:title" content="Tagoloan Water District Meter Reader" />
+    <meta property="og:description" content="Official mobile and field meter reading application for Tagoloan Water District with offline-first persistence, OCR meter recognition, tiered billing calculation, GPS verification, and server sync." />
+    <meta property="og:type" content="website" />
+    <meta property="og:image" content="/pwa-512x512.png?v=5" />
+
+    <script>
+      // Early capture of beforeinstallprompt & appinstalled before React mounts so mobile install prompts are never missed
+      window.__twdDeferredPrompt = null;
+      window.__twdAppInstalled = false;
+      window.__twdSwStatus = 'pending';
+
+      window.addEventListener('beforeinstallprompt', function(e) {
+        e.preventDefault();
+        window.__twdDeferredPrompt = e;
+        window.dispatchEvent(new CustomEvent('twd:install-prompt-ready', { detail: e }));
+      });
+
+      window.addEventListener('appinstalled', function() {
+        window.__twdAppInstalled = true;
+        window.__twdDeferredPrompt = null;
+        window.dispatchEvent(new CustomEvent('twd:native-app-installed'));
+      });
+    </script>
+  </head>
+  <body class="bg-slate-950 text-slate-200 antialiased overflow-x-hidden">
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+    <script>
+      // Register service worker to enable PWA installability, offline caching, and install notifications
+      if ('serviceWorker' in navigator) {
+        window.addEventListener('load', function() {
+          navigator.serviceWorker.register('/sw.js', { scope: '/', updateViaCache: 'none' }).then(function(reg) {
+            window.__twdSwStatus = 'ready';
+            window.__twdSwRegistration = reg;
+            window.dispatchEvent(new CustomEvent('twd:sw-status', { detail: { status: 'ready', registration: reg } }));
+            reg.update().catch(function() {});
+          }).catch(function(err) {
+            window.__twdSwStatus = 'failed';
+            window.dispatchEvent(new CustomEvent('twd:sw-status', { detail: { status: 'failed', error: err && err.message ? err.message : 'Service worker failed' } }));
+            console.warn('[TWD-PWA] Service worker registration failed:', err);
+          });
+        });
+      } else {
+        window.__twdSwStatus = 'unsupported';
+      }
+    </script>
+  </body>
+</html>

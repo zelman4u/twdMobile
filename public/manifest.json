@@ -1,0 +1,57 @@
+{
+  "name": "Tagoloan Water District Meter Reader",
+  "short_name": "WDT Reader",
+  "description": "Official Mobile Field Meter Reading, Tiered Billing & Offline Synchronization System for Tagoloan Water District",
+  "start_url": "/?source=pwa",
+  "scope": "/",
+  "id": "/",
+  "display": "standalone",
+  "display_override": ["standalone", "minimal-ui"],
+  "orientation": "portrait-primary",
+  "background_color": "#020617",
+  "theme_color": "#0f172a",
+  "prefer_related_applications": false,
+  "categories": ["utilities", "business", "productivity"],
+  "icons": [
+    {
+      "src": "/pwa-192x192.png?v=5",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/pwa-512x512.png?v=5",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/pwa-maskable-512x512.png?v=5",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Scan Meter OCR",
+      "short_name": "Scan Meter",
+      "description": "Quickly scan water meter with camera OCR",
+      "url": "/?action=scan_meter&source=pwa",
+      "icons": [{ "src": "/pwa-192x192.png?v=5", "sizes": "192x192", "type": "image/png" }]
+    },
+    {
+      "name": "Batch Sync",
+      "short_name": "Sync",
+      "description": "Upload field readings batch to central server",
+      "url": "/?action=batch_submission&source=pwa",
+      "icons": [{ "src": "/pwa-192x192.png?v=5", "sizes": "192x192", "type": "image/png" }]
+    }
+  ]
+}

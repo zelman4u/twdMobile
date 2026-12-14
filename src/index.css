@@ -1,0 +1,210 @@
+@import "tailwindcss";
+
+html, body, #root {
+  position: fixed;
+  inset: 0;
+  height: 100%;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  overscroll-behavior: none;
+  -webkit-overscroll-behavior: none;
+  touch-action: manipulation;
+  background-color: #050811;
+}
+
+.no-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.twd-scroll-area {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(148, 163, 184, 0.25) transparent;
+}
+
+.twd-scroll-area::-webkit-scrollbar {
+  width: 4px;
+}
+
+.twd-scroll-area::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.twd-scroll-area::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.25);
+  border-radius: 9999px;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .twd-scroll-area {
+    scrollbar-gutter: stable;
+  }
+}
+
+/* ==========================================================================
+   Global Data Table Obsidian Precision Theme
+   ========================================================================== */
+table,
+.data-table,
+[role="table"] {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  background-color: #090e1a;
+  color: #e2e8f0;
+}
+
+thead,
+.data-table thead,
+table thead {
+  background-color: #050811;
+  color: #94a3b8;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+th,
+.data-table th,
+table th {
+  background-color: #050811;
+  color: #94a3b8;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+tbody,
+.data-table tbody,
+table tbody {
+  background-color: transparent;
+  color: #e2e8f0;
+}
+
+tbody tr,
+.data-table tbody tr,
+table tbody tr {
+  background-color: #090e1a;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+tbody tr:nth-child(even),
+.data-table tbody tr:nth-child(even),
+table tbody tr:nth-child(even) {
+  background-color: #0d1424;
+}
+
+tbody tr:hover,
+.data-table tbody tr:hover,
+table tbody tr:hover {
+  background-color: rgba(56, 189, 248, 0.08);
+  color: #f8fafc;
+}
+
+td,
+.data-table td,
+table td {
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  color: #e2e8f0;
+  background-color: transparent;
+}
+
+table, tr, td, th {
+  -webkit-tap-highlight-color: transparent;
+}
+
+table ::selection,
+.data-table ::selection {
+  background-color: #0284c7;
+  color: #ffffff;
+}
+
+.data-table-container,
+div:has(> table) {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(148, 163, 184, 0.25) #090e1a;
+}
+
+div:has(> table)::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+
+div:has(> table)::-webkit-scrollbar-track {
+  background: #090e1a;
+}
+
+div:has(> table)::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.25);
+  border-radius: 9999px;
+}
+
+/* ==========================================================================
+   Mobile-First Obsidian Precision Typography & Focus Ergonomics
+   ========================================================================== */
+@layer base {
+  html {
+    font-size: 16px;
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    font-synthesis-weight: none;
+  }
+
+  @media (max-width: 374px) {
+    html {
+      font-size: 14.5px;
+    }
+  }
+
+  body {
+    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    font-size: 1rem;
+    line-height: 1.5;
+    color: #e2e8f0;
+    letter-spacing: 0.01em;
+    font-feature-settings: 'kern' 1, 'liga' 1, 'calt' 1;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: 'Outfit', 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    text-wrap: balance;
+    letter-spacing: -0.01em;
+  }
+
+  input, select, textarea {
+    font-size: 1rem;
+    letter-spacing: 0.005em;
+  }
+
+  button, a, [role="button"] {
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  button:focus-visible,
+  a:focus-visible,
+  input:focus-visible,
+  select:focus-visible,
+  textarea:focus-visible {
+    outline: 2px solid rgba(56, 189, 248, 0.75);
+    outline-offset: 2px;
+  }
+}
+
+.font-mono {
+  font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.01em;
+}
+
+.reading-card,
+.consumer-card {
+  contain: layout;
+}
